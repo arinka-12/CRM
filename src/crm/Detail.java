@@ -246,13 +246,13 @@ public class Detail extends javax.swing.JInternalFrame {
         java.sql.Statement st = conn.createStatement();
         
         // 3. Query untuk mengambil ID dan Nama Produk dari tabel produk Anda
-        String sql = "SELECT id_pesanan FROM c_pesanan";
+        String sql = "SELECT id_pesanan, Nama_Pelanggan FROM c_pesanan";
         java.sql.ResultSet rs = st.executeQuery(sql);
         
         // 4. Masukkan data ke dalam Combo Box looping baris demi baris
         while (rs.next()) {
             // Kita gabungkan ID dan Nama agar user tidak bingung saat memilih
-            String item = rs.getString("id_pesanan");
+            String item = rs.getString("id_pesanan")+ " - " + rs.getString("Nama_Pelanggan");
             jComboBox1.addItem(item);
             
         }
@@ -344,7 +344,8 @@ public class Detail extends javax.swing.JInternalFrame {
         javax.swing.JOptionPane.showMessageDialog(this, "Silakan pilih ID Pesanan terlebih dahulu!");
         return;
         }
-        String idPesananCari = jComboBox1.getSelectedItem().toString().trim();
+        String selectedItem = jComboBox1.getSelectedItem().toString().trim();
+        String idPesananCari = selectedItem.split(" - ")[0].trim();
         try {
             koneksidatabase cn = new koneksidatabase();
             cn.koneksi22();
@@ -374,6 +375,27 @@ public class Detail extends javax.swing.JInternalFrame {
                 javax.swing.JOptionPane.showMessageDialog(this, "Data untuk ID Pesanan " + idPesananCari + " tidak ditemukan.");
             }
             hitungTotalSeluruhnya();
+            
+            String sqlBayar = "SELECT Tanggalbayar, Metode_pembayaran, nominal_bayar, Status_pembayaran, Total_harga " +
+                      "FROM transaksi WHERE id_pesanan = ?";
+            java.sql.PreparedStatement psBayar = conn.prepareStatement(sqlBayar);
+            psBayar.setString(1, idPesananCari);
+            java.sql.ResultSet rsBayar = psBayar.executeQuery();
+            if (rsBayar.next()) {
+                jDateChooser1.setDate(rsBayar.getDate("Tanggalbayar")); // Tanggal Bayar
+                cbMetode.setSelectedItem(rsBayar.getString("Metode_pembayaran")); // Metode Pembayaran
+                txtNominalBayar.setText(rsBayar.getString("nominal_bayar")); // Nominal Bayar
+                cbStatus.setSelectedItem(rsBayar.getString("Status_pembayaran")); // Status
+                jTextField2.setText(rsBayar.getString("Total_harga")); // Kotak samping Simpan
+            } else {
+                // Kosongkan / reset ke default jika pesanan belum ada di tabel transaksi
+                jDateChooser1.setDate(null);
+                cbMetode.setSelectedIndex(0);
+                txtNominalBayar.setText("");
+                cbStatus.setSelectedItem("Belum Bayar");
+            }
+            rsBayar.close();
+            psBayar.close();
 
         } catch (Exception e) {
             javax.swing.JOptionPane.showMessageDialog(this, "Gagal mencari data: " + e.getMessage());
@@ -802,34 +824,36 @@ public class Detail extends javax.swing.JInternalFrame {
                             .addGroup(jPanel1Layout.createSequentialGroup()
                                 .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
                                     .addGroup(jPanel1Layout.createSequentialGroup()
-                                        .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                                            .addGroup(jPanel1Layout.createSequentialGroup()
-                                                .addComponent(jLabel3)
-                                                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                                                .addComponent(txtJumlah, javax.swing.GroupLayout.PREFERRED_SIZE, 277, javax.swing.GroupLayout.PREFERRED_SIZE))
-                                            .addGroup(jPanel1Layout.createSequentialGroup()
-                                                .addComponent(jLabel13)
-                                                .addGap(18, 18, 18)
-                                                .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
-                                                    .addGroup(jPanel1Layout.createSequentialGroup()
-                                                        .addComponent(jComboBox1, javax.swing.GroupLayout.PREFERRED_SIZE, 187, javax.swing.GroupLayout.PREFERRED_SIZE)
-                                                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                                                        .addComponent(txtcari))
-                                                    .addComponent(txtScan)))
+                                        .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
                                             .addGroup(jPanel1Layout.createSequentialGroup()
                                                 .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
                                                     .addComponent(jLabel1, javax.swing.GroupLayout.PREFERRED_SIZE, 107, javax.swing.GroupLayout.PREFERRED_SIZE)
                                                     .addComponent(jLabel2))
                                                 .addGap(6, 6, 6)
                                                 .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-                                                    .addComponent(cbProduk, javax.swing.GroupLayout.PREFERRED_SIZE, 277, javax.swing.GroupLayout.PREFERRED_SIZE)
-                                                    .addComponent(txtHarga, javax.swing.GroupLayout.PREFERRED_SIZE, 277, javax.swing.GroupLayout.PREFERRED_SIZE)))
+                                                    .addComponent(txtHarga)
+                                                    .addGroup(jPanel1Layout.createSequentialGroup()
+                                                        .addComponent(cbProduk, javax.swing.GroupLayout.PREFERRED_SIZE, 277, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                                        .addGap(0, 0, Short.MAX_VALUE))))
+                                            .addGroup(jPanel1Layout.createSequentialGroup()
+                                                .addComponent(jLabel13)
+                                                .addGap(18, 18, 18)
+                                                .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                                                    .addGroup(jPanel1Layout.createSequentialGroup()
+                                                        .addComponent(jComboBox1, javax.swing.GroupLayout.PREFERRED_SIZE, 187, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                                                        .addComponent(txtcari))
+                                                    .addComponent(txtScan, javax.swing.GroupLayout.PREFERRED_SIZE, 277, javax.swing.GroupLayout.PREFERRED_SIZE)))
                                             .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
                                                 .addComponent(txttambah)
                                                 .addGroup(jPanel1Layout.createSequentialGroup()
-                                                    .addComponent(jLabel8, javax.swing.GroupLayout.PREFERRED_SIZE, 107, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                                    .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                                                        .addComponent(jLabel8, javax.swing.GroupLayout.Alignment.TRAILING, javax.swing.GroupLayout.PREFERRED_SIZE, 107, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                                        .addComponent(jLabel3))
                                                     .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                                                    .addComponent(txtTotal, javax.swing.GroupLayout.PREFERRED_SIZE, 277, javax.swing.GroupLayout.PREFERRED_SIZE))))
+                                                    .addGroup(jPanel1Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
+                                                        .addComponent(txtJumlah, javax.swing.GroupLayout.DEFAULT_SIZE, 277, Short.MAX_VALUE)
+                                                        .addComponent(txtTotal, javax.swing.GroupLayout.DEFAULT_SIZE, 277, Short.MAX_VALUE)))))
                                         .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                                         .addComponent(jPanel2, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
                                     .addComponent(jPanel3, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
@@ -897,7 +921,7 @@ public class Detail extends javax.swing.JInternalFrame {
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(layout.createSequentialGroup()
                 .addComponent(jPanel1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addGap(0, 241, Short.MAX_VALUE))
+                .addGap(0, 333, Short.MAX_VALUE))
         );
         layout.setVerticalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
@@ -1490,17 +1514,27 @@ public class Detail extends javax.swing.JInternalFrame {
     private void jButton1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton1ActionPerformed
         // TODO add your handling code here:
         int baris = tblPembayaran.getSelectedRow();
-
-    if (baris == -1) {
-        JOptionPane.showMessageDialog(this, "Pilih data transaksi terlebih dahulu!");
+        String idFilter = "";
+        String kolomWhere = "";
+    if (baris != -1) {
+        idFilter = tblPembayaran.getValueAt(baris, 1).toString().trim();
+        kolomWhere = "id_transaksi";
+    }else if (jComboBox1.getSelectedIndex() > 0) {
+        String selectedItem = jComboBox1.getSelectedItem().toString().trim();
+        idFilter = selectedItem.split(" - ")[0].trim();
+        kolomWhere = "id_pesanan";
+    }else {
+        JOptionPane.showMessageDialog(this, "Pilih data dari tabel atau pilih ID Pesanan terlebih dahulu!");
         return;
     }
-    String idTransaksi = tblPembayaran.getValueAt(baris, 1).toString();
+
     String nominalBayar = txtNominalBayar.getText();
     String totalharga = jTextField1.getText();
     String metode = cbMetode.getSelectedItem().toString();
     String status = cbStatus.getSelectedItem().toString();
-
+    if (nominalBayar.isEmpty()) {
+        nominalBayar = "0";
+    }
     try {
         koneksidatabase cn = new koneksidatabase();
         cn.koneksi22();
@@ -1511,7 +1545,7 @@ public class Detail extends javax.swing.JInternalFrame {
                 + "Nominal_bayar = ?, "
                 + "Metode_pembayaran = ?, "
                 + "Status_pembayaran = ? "
-                + "WHERE id_transaksi = ?";
+                + "WHERE " + kolomWhere + " = ?";
 
         java.sql.PreparedStatement pst =
                 koneksidatabase.con.prepareStatement(sql);
@@ -1520,14 +1554,17 @@ public class Detail extends javax.swing.JInternalFrame {
         pst.setBigDecimal(3, new java.math.BigDecimal(nominalBayar));
         pst.setString(4, metode);
         pst.setString(5, status);
-        pst.setString(6, idTransaksi);
-        pst.executeUpdate();
-        JOptionPane.showMessageDialog(this, "Data transaksi berhasil diubah!");
-
-        tampilkanTransaksi();
+        pst.setString(6, idFilter);
+        int hasil = pst.executeUpdate();
+        if (hasil > 0) {
+            JOptionPane.showMessageDialog(this, "Data transaksi berhasil diubah!");
+            tampilkanTransaksi();
+            bersihkanform();
+        } else {
+            JOptionPane.showMessageDialog(this, "Data transaksi tidak ditemukan. Pastikan data sudah disimpan terlebih dahulu!");
+        }
         pst.close();
-        bersihkanform();
-
+        
     } catch (Exception e) {
         JOptionPane.showMessageDialog(this,
                 "Gagal mengubah data: " + e.getMessage());

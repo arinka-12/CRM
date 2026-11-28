@@ -123,7 +123,7 @@
                               <Component id="jDateChooser2" min="-2" max="-2" attributes="0"/>
                               <Component id="jLabel5" min="-2" max="-2" attributes="0"/>
                           </Group>
-                          <EmptySpace min="0" pref="33" max="32767" attributes="0"/>
+                          <EmptySpace min="0" pref="45" max="32767" attributes="0"/>
                       </Group>
                       <Group type="102" attributes="0">
                           <EmptySpace max="32767" attributes="0"/>
@@ -133,7 +133,6 @@
                           </Group>
                       </Group>
                   </Group>
-                  <EmptySpace type="unrelated" max="-2" attributes="0"/>
                   <Component id="jButton6" min="-2" max="-2" attributes="0"/>
                   <EmptySpace type="separate" max="-2" attributes="0"/>
                   <Component id="jPanel2" min="-2" max="-2" attributes="0"/>
@@ -249,10 +248,9 @@
               <Color blue="ae" green="da" red="f0" type="rgb"/>
             </Property>
             <Property name="model" type="javax.swing.ComboBoxModel" editor="org.netbeans.modules.form.editors2.ComboBoxModelEditor">
-              <StringArray count="3">
-                <StringItem index="0" value="WhatsApp"/>
-                <StringItem index="1" value="Grab"/>
-                <StringItem index="2" value="Gojek"/>
+              <StringArray count="2">
+                <StringItem index="0" value="Online"/>
+                <StringItem index="1" value="Offline"/>
               </StringArray>
             </Property>
           </Properties>

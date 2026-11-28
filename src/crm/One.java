@@ -365,6 +365,40 @@ public class One extends javax.swing.JFrame {
      * @param args the command line arguments
      */
     public static void main(String args[]) {
+        try {
+        // Dapatkan folder lokasi CRM.exe berada
+        java.io.File appDir = new java.io.File(
+            One.class.getProtectionDomain().getCodeSource().getLocation().toURI()
+        ).getParentFile(); // Ganti "Login" dengan nama class Main Anda
+        
+        java.io.File mysqlExe = new java.io.File(appDir, "mysql\\bin\\mysqld.exe");
+        java.io.File myIni = new java.io.File(appDir, "mysql\\my.ini");
+
+        if (mysqlExe.exists()) {
+            ProcessBuilder pb = new ProcessBuilder(
+                mysqlExe.getAbsolutePath(),
+                "--defaults-file=" + myIni.getAbsolutePath()
+            );
+            pb.directory(appDir); // Set direktori kerja ke folder aplikasi
+            pb.start();
+
+            // Tunggu maksimal 10 detik sampai server MySQL (port 3306) benar-benar siap
+            for (int i = 0; i < 20; i++) {
+                try (java.net.Socket s = new java.net.Socket("127.0.0.1", 3306)) {
+                    break; // Berhasil terhubung, langsung lanjut buka aplikasi!
+                } catch (Exception ex) {
+                    Thread.sleep(500); // Tunggu 0,5 detik lalu cek lagi
+                }
+            }
+        }
+    } catch (Exception e) {
+        e.printStackTrace();
+    }
+        java.awt.EventQueue.invokeLater(new Runnable() {
+        public void run() {
+            new One().setVisible(true);
+        }
+    });
         /* Set the Nimbus look and feel */
         //<editor-fold defaultstate="collapsed" desc=" Look and feel setting code (optional) ">
         /* If Nimbus (introduced in Java SE 6) is not available, stay with the default look and feel.
@@ -383,7 +417,6 @@ public class One extends javax.swing.JFrame {
         //</editor-fold>
 
         /* Create and display the form */
-        java.awt.EventQueue.invokeLater(() -> new One().setVisible(true));
     }
 
     // Variables declaration - do not modify//GEN-BEGIN:variables

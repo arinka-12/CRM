@@ -134,7 +134,8 @@ public class Pelanggan extends javax.swing.JInternalFrame {
             java.sql.Statement stm=conn.createStatement();
             java.sql.ResultSet res=stm.executeQuery(sql);
             while(res.next()){
-                model.addRow(new Object[]{no++,res.getString(1),res.getString(2),res.getString(3),res.getString(4)});
+                model.addRow(new Object[]{no++,res.getString(1),
+                    res.getString(2),res.getString(3),res.getString(4)});
             }
         } catch (Exception e) {
         }
@@ -143,7 +144,9 @@ public class Pelanggan extends javax.swing.JInternalFrame {
    
     void tambah(){
     try {
-        String sql = "INSERT INTO a_pelanggan (Nama_Pelanggan,No_Hp, Alamat) VALUES ('"+jTextField1.getText()+"','"+jTextField2.getText()+"','"+jTextField3.getText()+"')";
+        String sql = "INSERT INTO a_pelanggan (Nama_Pelanggan,No_Hp, Alamat) VALUES "
+                + "('"+jTextField1.getText()+"','"+jTextField2.getText()+
+                "','"+jTextField3.getText()+"')";
         koneksidatabase cn=new koneksidatabase();
         cn.koneksi22();
         java.sql.Connection conn=koneksidatabase.con;
@@ -157,7 +160,8 @@ public class Pelanggan extends javax.swing.JInternalFrame {
     
     void hapus(){
         try {
-            String sql ="delete from a_pelanggan where Nama_Pelanggan='"+jTextField1.getText()+"'";
+            String sql ="delete from a_pelanggan where Nama_Pelanggan='"
+                    +jTextField1.getText()+"'";
             koneksidatabase cn=new koneksidatabase();
             cn.koneksi22();
             java.sql.Connection conn=koneksidatabase.con;
@@ -189,11 +193,12 @@ public class Pelanggan extends javax.swing.JInternalFrame {
                 jTextField2.setText(rs.getString("No_HP"));
                 jTextField3.setText(rs.getString("Alamat"));
                 // 2. Kosongkan tabel dan tampilkan HANYA 1 baris pelanggan tersebut
+                int no=1;
                 DefaultTableModel model = (DefaultTableModel) jTable1.getModel();
                 model.setRowCount(0);
                 model.addRow(new Object[]{
-                    1, // Nomor urut 1 (menggantikan rs.getString("No") yang error)
-                    rs.getString("id_pelanggan"),
+                    no++, // Nomor urut 1 (menggantikan rs.getString("No") yang error)
+                    rs.getString(1),
                     rs.getString("Nama_Pelanggan"),
                     rs.getString("No_HP"),
                     rs.getString("Alamat")
@@ -212,7 +217,8 @@ public class Pelanggan extends javax.swing.JInternalFrame {
         try {
             int baris = jTable1.getSelectedRow();
             String nimLama = jTable1.getValueAt(baris, 2).toString();
-            String sql ="UPDATE a_pelanggan SET Nama_Pelanggan = '"+jTextField1.getText()+"', No_HP = '"+jTextField2.getText()+"', ALAMAT = '"+jTextField3.getText()+"' WHERE Nama_pelanggan = '"+nimLama+"'";
+            String sql ="UPDATE a_pelanggan SET Nama_Pelanggan = '"+jTextField1.getText()+
+                    "', No_HP = '"+jTextField2.getText()+"', ALAMAT = '"+jTextField3.getText()+"' WHERE Nama_pelanggan = '"+nimLama+"'";
             koneksidatabase cn=new koneksidatabase();
             cn.koneksi22();
             java.sql.Connection conn=koneksidatabase.con;
@@ -468,8 +474,6 @@ public class Pelanggan extends javax.swing.JInternalFrame {
     private void jButton2ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton2ActionPerformed
         // TODO add your handling code here:
         cari();
-        tampil();
-        bersihlayar();
     }//GEN-LAST:event_jButton2ActionPerformed
 
     private void jButton3ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton3ActionPerformed

@@ -111,7 +111,7 @@ private java.io.File fileGambarTerpilih = null;
     }
     
 // Menampilkan data produk ke JTable
-    void tampilkan_data() {
+    private void tampilkan_data() {
     DefaultTableModel model = (DefaultTableModel) jTable1.getModel();
     model.setRowCount(0);
 
@@ -133,11 +133,9 @@ private java.io.File fileGambarTerpilih = null;
             return label;
         }
     });
-    
     // Ambil semua file di C:\CRM\gambar
     java.io.File folder = new java.io.File("C:/CRM/gambar");
     java.io.File[] semuaFile = folder.listFiles();
-
     int no = 1;
     try {
         String sql = "SELECT * FROM b_produk";
@@ -167,7 +165,6 @@ private java.io.File fileGambarTerpilih = null;
                         }
                     }
                 }
-
                 if (fileKetemu != null) {
                     java.awt.image.BufferedImage img = javax.imageio.ImageIO.read(fileKetemu);
                     if (img != null) {
@@ -195,7 +192,7 @@ private java.io.File fileGambarTerpilih = null;
     }
     }
     
-    void kosongkan_form() {
+    private void kosongkan_form() {
     jTextField1.setText("");
     jTextField2.setText("");
     jComboBox1.setSelectedItem("");
@@ -728,8 +725,8 @@ private java.io.File fileGambarTerpilih = null;
         javax.swing.ImageIcon icon = new javax.swing.ImageIcon(fileGambarTerpilih.getAbsolutePath());
         java.awt.Image img = icon.getImage().getScaledInstance(
             lblPreviewGambar.getWidth(), lblPreviewGambar.getHeight(), java.awt.Image.SCALE_SMOOTH);
-        lblPreviewGambar.setIcon(new javax.swing.ImageIcon(img));
-        lblPreviewGambar.setText("");
+            lblPreviewGambar.setIcon(new javax.swing.ImageIcon(img));
+            lblPreviewGambar.setText("");
     }
     }//GEN-LAST:event_jButton6ActionPerformed
 

@@ -41,6 +41,7 @@ public class dashboard extends javax.swing.JInternalFrame {
                 return c;
             }
         });
+        
         jTable1.getTableHeader().setOpaque(false);
         jTable1.getTableHeader().setBackground(new java.awt.Color(0, 102, 204));
         jTable1.getTableHeader().setForeground(java.awt.Color.WHITE);
@@ -125,7 +126,6 @@ public class dashboard extends javax.swing.JInternalFrame {
             javax.swing.JOptionPane.showMessageDialog(this, e.getMessage());
         }
     }
-
     private void hitungTotalProduk() {
         try {
             koneksidatabase cn=new koneksidatabase();
